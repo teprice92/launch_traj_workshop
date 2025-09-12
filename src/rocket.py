@@ -11,4 +11,8 @@ class Rocket:
         self.fuel_level = 0
         self.is_powered = False
         self.batt_power = False
-        self.sweep_status = False
+        
+        # Payload parameters
+        self.deployed_payload = False
+        self.payload_x = 0
+        self.payload_y = 0

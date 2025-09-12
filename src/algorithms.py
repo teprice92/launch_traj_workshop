@@ -1,4 +1,4 @@
-from rocket import Rocket
+from src.rocket import Rocket
 
 
 def perform_safety_check(rocket : Rocket) -> bool:
@@ -34,13 +34,31 @@ def fuel_rocket(rocket : Rocket) -> None:
     """
     if rocket.fuel_level >= 100:
         return
-    rocket.fuel_level += 10
+    rocket.fuel_level = 100
 
-def perform_sweep_test(rocket : Rocket) -> bool:
+def power_rocket(rocket : Rocket) -> None:
     """
-    Perform a sweep test to ensure the nozzles are functioning properly.
+    Power up the rocket.
+    """
+    if rocket.is_powered:
+        return
+    rocket.is_powered = True
+
+def switch_to_internal_power(rocket : Rocket) -> None:
+    """
+    Switch the rocket to internal power.
+    """
+    if rocket.batt_power:
+        return
+    rocket.batt_power = True
+
+def deploy_payload(rocket : Rocket) -> None:
+    """
+    Deploy the payload. 
+
+    Updates the rocket payloads deployed status and marks the location
+    where the payload was deployed when rocket is at the correct location.
+    """
+    # TODO: Implement payload deployment
+    return
     
-    Returns:
-        bool: True if the safety check is passed, False otherwise.
-    """
-    is_safe = False
